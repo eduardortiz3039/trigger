@@ -1,0 +1,1 @@
+export const metadata={title:'TRIGGER Studio',description:'Pagos que activan experiencias'};export default function Layout({children}){return <html lang="es"><body style={{margin:0}}>{children}</body></html>}
