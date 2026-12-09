@@ -2,3 +2,11 @@
 !.env.example
 node_modules/
 .next/
+.vercel
+
+node_modules/
+.next/
+.vercel/
+.env
+.env.*
+.DS_Store

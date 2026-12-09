@@ -1,0 +1,10 @@
+create table if not exists public.trigger_profiles (user_id uuid primary key references auth.users(id) on delete cascade, data jsonb not null default '{}'::jsonb);
+alter table public.trigger_profiles enable row level security;
+revoke all on public.trigger_profiles from anon;
+grant select, insert, update on public.trigger_profiles to authenticated;
+drop policy if exists "read own profile" on public.trigger_profiles;
+create policy "read own profile" on public.trigger_profiles for select to authenticated using (auth.uid() = user_id);
+drop policy if exists "insert own profile" on public.trigger_profiles;
+create policy "insert own profile" on public.trigger_profiles for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "update own profile" on public.trigger_profiles;
+create policy "update own profile" on public.trigger_profiles for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
